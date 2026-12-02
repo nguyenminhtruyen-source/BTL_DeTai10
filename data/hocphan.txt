@@ -1,0 +1,38 @@
+IT001|Nhập môn Lập trình|4|NONE
+IT002|Kỹ thuật Lập trình|4|IT001
+IT003|Cấu trúc Dữ liệu và Giải thuật|4|IT002
+IT004|Lập trình Hướng đối tượng|4|IT002
+IT005|Kiến trúc Máy tính|3|NONE
+IT006|Hệ điều hành|3|IT005
+IT007|Mạng Máy tính|3|IT005
+IT008|Cơ sở Dữ liệu|4|IT003
+IT009|Hệ quản trị Cơ sở Dữ liệu|3|IT008
+IT010|Phân tích và Thiết kế Giải thuật|3|IT003
+IT011|Công nghệ Phần mềm|3|IT004
+IT012|Phân tích Thiết kế Hệ thống Thông tin|3|IT008
+IT013|Lập trình Web|3|IT008
+IT014|Phát triển Ứng dụng Di động|3|IT004
+IT015|Trí tuệ Nhân tạo|3|IT003
+IT016|Học máy|3|IT015
+IT017|An toàn Bảo mật Thông tin|3|IT007
+IT018|Lập trình Mạng|3|IT007
+IT019|Lập trình Python|3|IT001
+IT020|Thương mại Điện tử|3|IT013
+IT021|Điện toán Đám mây|3|IT007
+IT022|Khai phá Dữ liệu|3|IT008
+IT023|Thị giác Máy tính|3|IT015
+IT024|Kiểm thử Phần mềm|3|IT011
+IT025|Quản lý Dự án Phần mềm|3|IT011
+IT026|Hệ thống Nhúng|3|IT005
+IT027|Internet Vạn vật (IoT)|3|IT026
+IT028|Đồ họa Máy tính|3|IT004
+IT029|Xử lý Ngôn ngữ Tự nhiên|3|IT016
+IT030|Dữ liệu Lớn (Big Data)|3|IT008
+MA001|Giải tích 1|3|NONE
+MA002|Giải tích 2|3|MA001
+MA003|Đại số Tuyến tính|3|NONE
+MA004|Toán rời rạc|3|NONE
+MA005|Xác suất Thống kê|3|MA001
+GE001|Triết học Mác - Lênin|3|NONE
+GE002|Kinh tế Chính trị Mác - Lênin|2|GE001
+GE003|Tiếng Anh Chuyên ngành CNTT|3|NONE
