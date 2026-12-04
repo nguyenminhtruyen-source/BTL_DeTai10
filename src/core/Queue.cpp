@@ -25,7 +25,8 @@ void enqueueWaitStudent(
     WaitNode*& rear,
     const std::string& mssv,
     const std::string& hoTen,
-    int namHoc
+    int namHoc,
+    bool uuTienNamCuoi
 ) {
     WaitNode* newNode = new WaitNode{mssv, hoTen, namHoc, nullptr};
 
@@ -35,9 +36,9 @@ void enqueueWaitStudent(
         return;
     }
 
-    // Ưu tiên sinh viên năm cuối (namHoc >= 4): xếp sau các SV năm cuối đã vào trước,
-    // nhưng đứng trước các sinh viên năm dưới (namHoc < 4).
-    if (namHoc >= 4) {
+    // Chế độ ưu tiên sinh viên năm cuối (namHoc >= 4):
+    // Xếp sau các SV năm cuối đã vào trước, nhưng đứng trước các SV năm dưới (namHoc < 4).
+    if (uuTienNamCuoi && namHoc >= 4) {
         if (front->namHoc < 4) {
             newNode->next = front;
             front = newNode;
@@ -56,7 +57,7 @@ void enqueueWaitStudent(
         return;
     }
 
-    // Sinh viên không thuộc diện năm cuối: thêm vào cuối hàng đợi (FIFO)
+    // Chế độ FIFO chuẩn hoặc sinh viên năm dưới: thêm vào cuối hàng đợi
     rear->next = newNode;
     rear = newNode;
 }
@@ -66,21 +67,48 @@ bool dequeueWaitStudent(
     WaitNode*& rear,
     std::string& outMssv,
     std::string& outHoTen,
-    int& outNamHoc
+    int& outNamHoc,
+    bool uuTienNamCuoi
 ) {
     if (front == nullptr) {
         return false;
     }
-    WaitNode* temp = front;
-    outMssv = temp->mssv;
-    outHoTen = temp->hoTen;
-    outNamHoc = temp->namHoc;
 
-    front = front->next;
+    WaitNode* target = front;
+    WaitNode* targetPrev = nullptr;
+
+    if (uuTienNamCuoi) {
+        WaitNode* curr = front;
+        WaitNode* prev = nullptr;
+        while (curr != nullptr) {
+            if (curr->namHoc >= 4) {
+                target = curr;
+                targetPrev = prev;
+                break;
+            }
+            prev = curr;
+            curr = curr->next;
+        }
+    }
+
+    outMssv = target->mssv;
+    outHoTen = target->hoTen;
+    outNamHoc = target->namHoc;
+
+    if (targetPrev == nullptr) {
+        front = target->next;
+    } else {
+        targetPrev->next = target->next;
+    }
+
+    if (target == rear) {
+        rear = targetPrev;
+    }
     if (front == nullptr) {
         rear = nullptr;
     }
-    delete temp;
+
+    delete target;
     return true;
 }
 
@@ -97,6 +125,9 @@ bool removeFromWaitQueue(WaitNode*& front, WaitNode*& rear, const std::string& m
             }
             if (curr == rear) {
                 rear = prev;
+            }
+            if (front == nullptr) {
+                rear = nullptr;
             }
             delete curr;
             return true;

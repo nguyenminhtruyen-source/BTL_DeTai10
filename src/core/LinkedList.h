@@ -3,6 +3,7 @@
 
 #include "DataTypes.h"
 #include "HashTable.h"
+#include <iostream>
 #include <string>
 
 // Node DSLK đơn quản lý danh mục Học phần
@@ -40,8 +41,37 @@ void freeStudentClassList(SVDangKyNode*& head);
 void appendLopHP(LopHPNode*& head, const LopHocPhan& lop);
 LopHocPhan* findLopHP(LopHPNode* head, const std::string& maLop);
 int countLopHP(const LopHPNode* head);
+void syncLopHPWithHocPhan(LopHPNode* dsLopHP, const HocPhanNode* dsHocPhan);
+std::string getLopTenHP(const LopHocPhan& lop, const HocPhanNode* dsHP);
+int getLopSoTinChi(const LopHocPhan& lop, const HocPhanNode* dsHP);
+std::string getLopTienQuyet(const LopHocPhan& lop, const HocPhanNode* dsHP);
 bool hasScheduleConflict(const LopHPNode* dsLop, const std::string& mssv, const LopHocPhan& targetLop);
+int getStudentRegisteredCredits(const LopHPNode* dsLop, const HocPhanNode* dsHP, const std::string& mssv);
 void freeLopHPList(LopHPNode*& head);
+
+// --- Mở lớp mới & Lọc danh sách lớp còn chỗ theo học phần ---
+bool openNewLopHocPhan(
+    LopHPNode*& dsLop,
+    const HocPhanNode* dsHP,
+    const LopHocPhan& newLop,
+    std::string& outMessage
+);
+
+void filterAvailableClassesByHocPhan(
+    const LopHPNode* dsLop,
+    const std::string& maHP,
+    const LopHocPhan**& outList,
+    int& outCount
+);
+
+void freeFilteredClasses(const LopHocPhan**& list);
+
+void printAvailableClassesByHocPhan(
+    const LopHPNode* dsLop,
+    const HocPhanNode* dsHP,
+    const std::string& maHP,
+    std::ostream& os
+);
 
 // --- Nghiệp vụ Đăng ký & Hủy đăng ký học phần ---
 KetQuaDK registerStudentToClass(
@@ -50,7 +80,8 @@ KetQuaDK registerStudentToClass(
     LopHPNode* dsLop,
     const std::string& mssv,
     const std::string& maLop,
-    std::string& outMessage
+    std::string& outMessage,
+    bool uuTienNamCuoi = true
 );
 
 KetQuaDK cancelStudentFromClass(
@@ -58,7 +89,44 @@ KetQuaDK cancelStudentFromClass(
     LopHPNode* dsLop,
     const std::string& mssv,
     const std::string& maLop,
-    std::string& outMessage
+    std::string& outMessage,
+    const HocPhanNode* dsHP = nullptr,
+    bool uuTienNamCuoi = true
+);
+
+// --- Thời khóa biểu sinh viên ---
+void printStudentTimetable(
+    const HashTableSV& htSV,
+    const HocPhanNode* dsHP,
+    const LopHPNode* dsLop,
+    const std::string& mssv,
+    std::ostream& os
+);
+
+bool exportStudentTimetable(
+    const HashTableSV& htSV,
+    const HocPhanNode* dsHP,
+    const LopHPNode* dsLop,
+    const std::string& mssv,
+    const std::string& filePath
+);
+
+// --- Thống kê lớp có tỉ lệ đăng ký thấp để đề xuất hủy lớp ---
+void getLowEnrollmentClasses(
+    const LopHPNode* dsLop,
+    const HocPhanNode* dsHP,
+    double thresholdRatio,
+    LowEnrollmentClass*& outList,
+    int& outCount
+);
+
+void freeLowEnrollmentClasses(LowEnrollmentClass*& list);
+
+void printLowEnrollmentReport(
+    const LopHPNode* dsLop,
+    const HocPhanNode* dsHP,
+    double thresholdRatio,
+    std::ostream& os
 );
 
 #endif // CORE_LINKEDLIST_H

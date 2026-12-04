@@ -20,22 +20,14 @@ static void splitList(LopHPNode* source, LopHPNode*& frontRef, LopHPNode*& backR
     slow->next = nullptr;
 }
 
-static std::string getCourseNameOrCode(const HocPhanNode* dsHocPhan, const std::string& maHP) {
-    const HocPhan* hp = findHocPhan(dsHocPhan, maHP);
-    if (hp != nullptr) {
-        return hp->tenHP;
-    }
-    return maHP;
-}
-
 static bool compareByTenHP(
     const LopHocPhan& a,
     const LopHocPhan& b,
     const HocPhanNode* dsHocPhan,
     bool ascending
 ) {
-    std::string nameA = getCourseNameOrCode(dsHocPhan, a.maHP);
-    std::string nameB = getCourseNameOrCode(dsHocPhan, b.maHP);
+    std::string nameA = getLopTenHP(a, dsHocPhan);
+    std::string nameB = getLopTenHP(b, dsHocPhan);
     if (nameA == nameB) {
         return ascending ? (a.maLop <= b.maLop) : (a.maLop >= b.maLop);
     }

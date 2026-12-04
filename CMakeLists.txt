@@ -57,6 +57,7 @@ add_executable(AppDKHP
     src/core/Queue.cpp
     src/core/Sorting.cpp
     src/core/FileIO.cpp
+    src/core/Simulation.cpp
 )
 
 target_include_directories(AppDKHP PRIVATE
